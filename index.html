@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С днём рождения, Настенька! • 22 декабря</title>
+  <style>
+    :root {
+      --paper: #fdf8f2;
+      --ink: #3b262d;
+      --muted: #7a5c66;
+      --rose: #c95b7a;
+      --rose-dark: #a64360;
+      --blush: #f6e3e9;
+      --stamp: #b84a62;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background-color: #f4e6ec;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 214, 228, 0.8), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(246, 220, 194, 0.85), transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-emojis {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .emoji-fly {
+      position: absolute;
+      bottom: -45px;
+      opacity: 0.7;
+      animation: flyUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes flyUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(14px) rotate(12deg) scale(1.05);
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(-12px) rotate(-14deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .postcard {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 495px;
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 24px 20px 26px;
+      box-shadow:
+        0 18px 45px rgba(74, 38, 52, 0.15),
+        0 2px 6px rgba(74, 38, 52, 0.06),
+        inset 0 0 0 1px rgba(212, 190, 168, 0.55);
+      animation: cardAppear 0.45s ease;
+    }
+
+    .postcard::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(184, 74, 98, 0.35);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(184, 74, 98, 0.16);
+    }
+
+    .postmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--stamp);
+      border: 1.5px solid rgba(184, 74, 98, 0.55);
+      border-radius: 999px;
+      padding: 3px 12px;
+      transform: rotate(-2deg);
+      background: rgba(255, 250, 252, 0.8);
+    }
+
+    .page-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e3cbd3;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--rose);
+    }
+
+    .script-greeting {
+      position: relative;
+      z-index: 1;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.15;
+      color: var(--rose-dark);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .serif-title {
+      position: relative;
+      z-index: 1;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .age-counter {
+      position: relative;
+      z-index: 1;
+      background: #fffdfb;
+      border: 1px solid #ead4dc;
+      border-radius: 14px;
+      padding: 11px 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .age-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--stamp);
+      margin-bottom: 8px;
+    }
+
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .age-cell {
+      background: #fdf6f8;
+      border: 1px solid #f2dbe3;
+      border-radius: 10px;
+      padding: 6px 2px;
+    }
+
+    .age-num {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+
+    .age-unit {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .polaroid-wrap {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      padding: 10px 10px 14px;
+      border-radius: 6px;
+      box-shadow: 0 8px 22px rgba(59, 38, 45, 0.12);
+      border: 1px solid #efe6dc;
+      transform: rotate(-1deg);
+      margin: 0 auto 16px;
+      max-width: 350px;
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #f8eff2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-note {
+      display: none;
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .polaroid-caption {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #563943;
+      text-align: center;
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+
+    .q-block {
+      position: relative;
+      z-index: 1;
+    }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #fffdfb;
+      border: 1px solid #e5ccd4;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      background: var(--blush);
+      border-color: var(--rose);
+    }
+
+    .choice-btn.picked {
+      background: #fce7ee;
+      border-color: var(--rose);
+      color: #8f2344;
+      font-weight: 600;
+    }
+
+    .note-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(246, 227, 233, 0.6);
+      border: 1px solid rgba(201, 91, 122, 0.3);
+      text-align: center;
+      animation: cardAppear 0.3s ease;
+    }
+
+    .note-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-rose {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(184, 74, 98, 0.25);
+    }
+
+    .btn-rose:hover {
+      background: var(--rose-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: #fffdfb;
+      color: var(--muted);
+      border: 1px solid #dfc5ce;
+    }
+
+    .ending {
+      display: none;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      animation: cardAppear 0.45s ease;
+    }
+
+    .final-question {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 6px 0 8px;
+    }
+
+    .button-field {
+      position: relative;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    #escapeBtn {
+      position: relative;
+      transition: transform 0.16s ease;
+    }
+
+    .letter-reveal {
+      display: none;
+      margin-top: 12px;
+      padding: 18px 16px;
+      border-radius: 14px;
+      background: #fffdfb;
+      border: 1px solid rgba(184, 74, 98, 0.32);
+      text-align: left;
+      animation: cardAppear 0.4s ease;
+    }
+
+    .letter-reveal .script-greeting {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .letter-reveal p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .letter-reveal p:last-child {
+      margin-bottom: 0;
+      text-align: center;
+      font-weight: 600;
+      color: var(--rose-dark);
+    }
+
+    .emoji-burst {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 30;
+      animation: burstDown linear forwards;
+    }
+
+    @keyframes burstDown {
+      to {
+        transform: translateY(108vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .age-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-emojis" id="floatingEmojis"></div>
+
+  <article class="postcard">
+    <div class="card-header">
+      <div class="postmark">22 декабря • С днём рождения!</div>
+      <div class="page-dots" id="pageDots"></div>
+    </div>
+
+    <section id="cardPage">
+      <div class="script-greeting">Настенька, солнышко...</div>
+      <h1 class="serif-title">С твоим днём рождения!</h1>
+
+      <div class="age-counter">
+        <div class="age-label">Ты делаешь этот мир ярче уже</div>
+        <div class="age-grid">
+          <div class="age-cell"><span class="age-num" id="cYears">0</span><span class="age-unit">лет</span></div>
+          <div class="age-cell"><span class="age-num" id="cDays">0</span><span class="age-unit">дней</span></div>
+          <div class="age-cell"><span class="age-num" id="cHours">0</span><span class="age-unit">часов</span></div>
+          <div class="age-cell"><span class="age-num" id="cMinutes">0</span><span class="age-unit">минут</span></div>
+          <div class="age-cell"><span class="age-num" id="cSeconds">0</span><span class="age-unit">секунд</span></div>
+        </div>
+      </div>
+
+      <div class="polaroid-wrap">
+        <div class="photo-box">
+          <img id="photoImg" src="photo1.jpg" alt="Фото открытки" />
+          <div class="photo-note" id="photoNote"></div>
+        </div>
+        <div class="polaroid-caption" id="polaroidCaption"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-text" id="qText"></div>
+        <div class="choices" id="choicesBox"></div>
+
+        <div class="note-box" id="noteBox">
+          <div class="note-text" id="noteText"></div>
+          <button class="btn btn-rose" id="continueBtn">Перевернуть страницу →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ending" id="endingPage">
+      <div class="script-greeting">20 лет красоты и нежности...</div>
+
+      <div class="polaroid-wrap">
+        <div class="photo-box">
+          <img id="endingPhotoImg" src="photo5.jpg" alt="Финальное фото" />
+          <div class="photo-note" id="endingPhotoNote"></div>
+        </div>
+        <div class="polaroid-caption">С днём рождения, моя любимая • 22 декабря</div>
+      </div>
+
+      <div class="final-question">Давай так сделаем?</div>
+
+      <div class="button-field" id="buttonField">
+        <button class="btn btn-rose" id="acceptBtn">Давай! 🎉❤️</button>
+        <button class="btn btn-ghost" id="escapeBtn">Нет</button>
+      </div>
+
+      <div class="letter-reveal" id="letterReveal">
+        <div class="script-greeting">Настенька, милая моя, любимая, с днём рождения, солнышко ❤️</div>
+        <p>
+          Вот и наступил твой день. Хочу сказать тебе, как сильно ценю тебя такой, какая ты есть, — пожалуйста, никогда не меняйся и всегда оставайся самой собой. Оставайся такой же лучезарной, позитивной, живой, заботливой и невероятной — для меня ты самая лучшая и самая любимая девушка на свете. Я безумно рад каждой минуте рядом с тобой и хочу, чтобы впереди у нас было ещё куча ярких моментов и долгих счастливых лет вместе.
+​От твоей улыбки сразу становится светлее на душе, от прикосновений бегут мурашки, от взгляда тает сердце, а от поцелуев сносит крышу. За что бы ты ни бралась, у тебя всё получается — пусть не всегда с первого раза или по идеальному плану, но по-настоящему круто, потому что ты талантливая, упорная и умеешь выкладываться. Никогда не опускай руки и двигайся вперёд, а я всегда подставлю плечо и помогу.
+​Спасибо, что ты у меня есть. Люблю тебя безумно и всегда буду рядом. С днём рождения, моя любимая!
+​
+ ❤️
+        </p>
+        <p>
+          
+        </p>
+        <p>
+          Спасибо судьбе, что ты у меня есть. Люблю тебя больше жизни и всегда буду рядом ❤️ С днём рожденияяяя!! 🎉🎂❤️
+        </p>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    const BIRTH_DATE = new Date("2006-12-22T00:00:00");
+    const ENDING_PHOTO = "photo5.jpg";
+
+    const pages = [
+      {
+        photo: "photo1.jpg",
+        caption: "Подмигиваем, улыбаемся и вспоминаем наш первый день",
+        question: "Кто лучше девочка на свете?",
+        choices: [
+          {
+            text: "Настенька",
+            reply: "Настенька — самая лучшая и прекрасная на свете!"
+          },
+          {
+            text: "Буба",
+            reply: "Буба — наша сладкая булочка и любовь!"
+          },
+          {
+            text: "Пупик",
+            reply: "И пупок, и любимая, и солнышко — все сразу и на 100%!"
+          }
+        ]
+      },
+      {
+        photo: "photo2.jpg",
+        caption: "Солнце, вода, горы и наш любимый отдых",
+        question: "Где нам особенно здорово погулять и поймать уют?",
+        choices: [
+          {
+            text: "В Тартуге",
+            reply: "Тартуга — любовь! Погреться, расслабиться и кайфануть от атмосферы 🌊✨"
+          },
+          {
+            text: "В кофейне «Миндаль»",
+            reply: "«Миндаль» — наше тёплое и вкусное место, куда всегда хочется заглянуть ☕🍰"
+          },
+          {
+            text: "Главное — вдвоём",
+            reply: "И главное — вдвоём! В любом месте с тобой уютно и хорошо ❤️"
+          }
+        ]
+      },
+      {
+        photo: "photo3.jpg",
+        caption: "Вечерние приключения и наши фирменные звуки",
+        question: "Что делает тихоходка, когда ей надоедает тихоходить, и какие ещё звуки у нас в топе?",
+        choices: [
+          {
+            text: "Говорит «ва»",
+            reply: "«Тихоходке надоело тихоходить» — и она такая: «ва»! Классика 😂🐌"
+          },
+          {
+            text: "Говорит «э»",
+            reply: "Коронное «э» — отдельный вид искусства, обожаю этот прикол 😄✨"
+          },
+          {
+            text: "Говорит «муся» — это ты",
+            reply: "«Муся — это ты»! Самая милая и родная муся на свете 🥰💖"
+          }
+        ]
+      },
+      {
+        photo: "photo4.jpg",
+        caption: "Сердечко из рук и ног под вечерним небом",
+        question: "Когда мы куда-то выбираемся, что делает наши моменты по-настоящему родными?",
+        choices: [
+          {
+            text: "Когда можно дурачиться и быть собой",
+            reply: "Без лишнего пафоса — только мы, смех и наше настроение 🌸"
+          },
+          {
+            text: "Прогулки под красивым небом и тёплый уют дома",
+            reply: "И погулять красиво, и вернуться в свой тёплый домашний мир 🏡❤️"
+          },
+          {
+            text: "И главное — что мы вдвоём",
+            reply: "Вдвоём — самый родной формат на свете ✨"
+          }
+        ]
+      }
+    ];
+
+    function updateAgeCounter() {
+      const now = new Date();
+      let years = now.getFullYear() - BIRTH_DATE.getFullYear();
+      const birthdayThisYear = new Date(now.getFullYear(), BIRTH_DATE.getMonth(), BIRTH_DATE.getDate());
+      if (now < birthdayThisYear) {
+        years--;
+      }
+
+      const lastBirthday = new Date(BIRTH_DATE.getFullYear() + years, BIRTH_DATE.getMonth(), BIRTH_DATE.getDate());
+      const diffSinceLastBday = Math.max(0, now - lastBirthday);
+      const totalDays = Math.floor((now - BIRTH_DATE) / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffSinceLastBday / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diffSinceLastBday / (1000 * 60)) % 60);
+      const seconds = Math.floor((diffSinceLastBday / 1000) % 60);
+
+      document.getElementById("cYears").textContent = years;
+      document.getElementById("cDays").textContent = totalDays;
+      document.getElementById("cHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cSeconds").textContent = String(seconds).padStart(2, "0");
+    }
+    updateAgeCounter();
+    setInterval(updateAgeCounter, 1000);
+
+    const flyContainer = document.getElementById("floatingEmojis");
+    const flyEmojis = ["❤️", "🎂", "✨", "🌸", "🥰", "💖", "🌹", "🎉"];
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement("div");
+      el.className = "emoji-fly";
+      el.textContent = flyEmojis[i % flyEmojis.length];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.animationDuration = 6.5 + Math.random() * 6.5 + "s";
+      el.style.animationDelay = Math.random() * 6 + "s";
+      el.style.fontSize = 16 + Math.random() * 14 + "px";
+      flyContainer.appendChild(el);
+    }
+
+    const pageDots = document.getElementById("pageDots");
+    const photoImg = document.getElementById("photoImg");
+    const photoNote = document.getElementById("photoNote");
+    const endingPhotoImg = document.getElementById("endingPhotoImg");
+    const endingPhotoNote = document.getElementById("endingPhotoNote");
+    const polaroidCaption = document.getElementById("polaroidCaption");
+    const qText = document.getElementById("qText");
+    const choicesBox = document.getElementById("choicesBox");
+    const noteBox = document.getElementById("noteBox");
+    const noteText = document.getElementById("noteText");
+    const continueBtn = document.getElementById("continueBtn");
+    const cardPage = document.getElementById("cardPage");
+    const endingPage = document.getElementById("endingPage");
+
+    let idx = 0;
+
+    function bindImageFallback(imgEl, noteEl, filename) {
+      imgEl.onload = () => {
+        imgEl.style.display = "block";
+        noteEl.style.display = "none";
+      };
+      imgEl.onerror = () => {
+        imgEl.style.display = "none";
+        noteEl.style.display = "block";
+        noteEl.innerHTML = `<strong>Не найден файл ${filename}</strong><div>Проверь, что он лежит в одной папке с index.html</div>`;
+      };
+    }
+
+    bindImageFallback(photoImg, photoNote, "photo1.jpg");
+    bindImageFallback(endingPhotoImg, endingPhotoNote, ENDING_PHOTO);
+
+    function renderDots() {
+      pageDots.innerHTML = "";
+      for (let i = 0; i <= pages.length; i++) {
+        const d = document.createElement("span");
+        d.className = "dot" + (i === idx ? " active" : "");
+        pageDots.appendChild(d);
+      }
+    }
+
+    function showPage() {
+      renderDots();
+      const page = pages[idx];
+      bindImageFallback(photoImg, photoNote, page.photo);
+      photoNote.style.display = "none";
+      photoImg.style.display = "block";
+      photoImg.src = page.photo;
+      polaroidCaption.textContent = page.caption;
+      qText.textContent = page.question;
+      noteBox.style.display = "none";
+      choicesBox.innerHTML = "";
+
+      page.choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = choice.text;
+        btn.onclick = () => {
+          Array.from(choicesBox.children).forEach((b) => b.classList.remove("picked"));
+          btn.classList.add("picked");
+          noteText.textContent = choice.reply;
+          noteBox.style.display = "block";
+        };
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    continueBtn.onclick = () => {
+      idx++;
+      if (idx < pages.length) {
+        showPage();
+      } else {
+        renderDots();
+        cardPage.style.display = "none";
+        endingPage.style.display = "block";
+        endingPhotoNote.style.display = "none";
+        endingPhotoImg.style.display = "block";
+        endingPhotoImg.src = ENDING_PHOTO;
+      }
+    };
+
+    showPage();
+
+    const escapeBtn = document.getElementById("escapeBtn");
+    const acceptBtn = document.getElementById("acceptBtn");
+    const letterReveal = document.getElementById("letterReveal");
+
+    function moveEscape() {
+      const dx = (Math.random() * 2 - 1) * 75;
+      const dy = (Math.random() * 2 - 1) * 32;
+      escapeBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+    }
+
+    escapeBtn.addEventListener("mouseenter", moveEscape);
+    escapeBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveEscape();
+    });
+    escapeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveEscape();
+    });
+
+    function dropEmojis() {
+      const glyphs = ["🎂", "❤️", "🎉", "🌸", "✨", "🥰"];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement("div");
+        p.className = "emoji-burst";
+        p.textContent = glyphs[i % glyphs.length];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = 16 + Math.random() * 12 + "px";
+        p.style.animationDuration = 2.2 + Math.random() * 2 + "s";
+        p.style.animationDelay = Math.random() * 0.5 + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4600);
+      }
+    }
+
+    acceptBtn.addEventListener("click", () => {
+      letterReveal.style.display = "block";
+      escapeBtn.style.display = "none";
+      dropEmojis();
+    });
+  </script>
+</body>
+</html>
